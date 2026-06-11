@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<launch>
+
+    <include file="$(find-pkg-share maze_robot_description)/launch/gazebo.launch.xml"/>
+
+    <!-- Waypoint navigator with LiDAR avoidance -->
+    <node
+        pkg="waypoint_detection"
+        exec="waypoint_navigator_node"
+        name="waypoint_navigator_node"
+        output="screen">
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <!-- Waypoint markers publisher -->
+    <node
+        pkg="waypoint_detection"
+        exec="waypoint_marker_node"
+        name="waypoint_marker_node"
+        output="screen">
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <!-- Monitor dashboard -->
+    <node
+        pkg="waypoint_detection"
+        exec="waypoint_monitor_node"
+        name="waypoint_monitor_node"
+        output="screen">
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+    <!-- RViz with waypoint config -->
+    <node
+        pkg="rviz2"
+        exec="rviz2"
+        name="rviz2"
+        args="-d $(find-pkg-share waypoint_detection)/rviz/waypoint.rviz"
+        output="screen">
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+</launch>
